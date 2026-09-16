@@ -114,7 +114,11 @@ export const updateProduct = async (id, body, files, token) => {
     // Handle existingImages separately
     if (key === 'existingImages') return;
 
-    form.append(key, value);
+    if (Array.isArray(value)) {
+      value.forEach((item) => form.append(key, item));
+    } else {
+      form.append(key, value);
+    }
   });
 
   // -----------------------------
